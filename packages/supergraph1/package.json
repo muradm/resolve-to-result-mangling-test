@@ -1,0 +1,22 @@
+{
+  "name": "@resolve-to-result-mangling-test/supergraph1",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:generate-schema": "mkdirp build && mesh-compose -c src/mesh.config.ts -o build/supergraph.graphql",
+    "build:tsc": "tsc -b",
+    "build:bundle": "esbuild src/main.ts --bundle --platform=node --loader:.graphql=text --format=cjs --external:node:* --outfile=build/server.cjs",
+    "build": "npm run build:generate-schema && npm run build:tsc && npm run build:bundle",
+    "start": "node build/server.cjs"
+  },
+  "dependencies": {
+    "@graphql-hive/gateway-runtime": "^2.8.7",
+    "@graphql-mesh/transport-http": "^1.0.23"
+  },
+  "devDependencies": {
+    "@graphql-mesh/compose-cli": "^1.5.30"
+  },
+  "description": "resolve-to-result-mangling-test",
+  "author": "muradm",
+  "license": "ISC"
+}

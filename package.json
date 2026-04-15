@@ -1,0 +1,22 @@
+{
+  "name": "@resolve-to-result-mangling-test/root",
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "start": "concurrently \"npm run start -w packages/subgraph1\" \"npm run start -w packages/subgraph2\" \"npm run start -w packages/supergraph1\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "esbuild": "^0.28.0",
+    "mkdirp": "^3.0.1",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  },
+  "description": "resolve-to-result-mangling-test",
+  "author": "muradm",
+  "license": "ISC"
+}

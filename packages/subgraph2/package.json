@@ -1,0 +1,18 @@
+{
+  "name": "@resolve-to-result-mangling-test/subgraph2",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:generate-schema": "tsx src/generate-schema.ts",
+    "build:tsc": "tsc -b",
+    "build:bundle": "esbuild src/main.ts --bundle --platform=node --format=cjs --external:node:* --outfile=build/server.cjs",
+    "build": "npm run build:generate-schema && npm run build:tsc && npm run build:bundle",
+    "start": "node build/server.cjs"
+  },
+  "dependencies": {
+    "graphql-yoga": "^5.21.0"
+  },
+  "description": "resolve-to-result-mangling-test",
+  "author": "muradm",
+  "license": "ISC"
+}
